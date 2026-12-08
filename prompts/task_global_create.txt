@@ -1,0 +1,4 @@
+MODE: CREATE.
+Generate a new full scene root JSON object from scratch.
+Do not assume or reference any existing scene.
+Return one JSON object only.

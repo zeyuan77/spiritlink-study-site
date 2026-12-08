@@ -1,0 +1,48 @@
+PARAMETER RULES (authoritative)
+
+Purpose:
+- This file defines the ONLY allowed parameter keys for each primitive and repeat spec.
+- Do NOT use synonym keys. Do NOT invent new parameter keys.
+
+PRIMITIVE PARAMETER WHITELIST
+
+cube:
+- Allowed: w, h, d
+- Disallowed (do not use): width, height, depth
+
+cylinder:
+- Allowed: r, h
+- Disallowed: radius, radiusTop, radiusBottom, openEnded, radialSegments
+
+sphere:
+- Allowed: r
+- Disallowed: radius, widthSegments, heightSegments
+
+torus:
+- Allowed: r, t
+- Disallowed: radius, tube, radialSegments, tubularSegments
+
+cone:
+- Allowed: r, h
+- Disallowed: radius, radialSegments
+
+REPEAT PARAMETER WHITELIST
+
+repeat.type:
+- Allowed: "linear" or "circular" (use these exact strings)
+
+repeat.count:
+- Allowed: integer >= 1 (recommended <= 36)
+
+repeat.t, repeat.r, repeat.s:
+- Allowed: vec3 arrays [x, y, z]
+- repeat.r is in DEGREES
+
+repeat.radius:
+- Allowed: number >= 1
+- Required when repeat.type = "circular"
+- Must be omitted for repeat.type = "linear"
+
+GENERAL NUMERIC RULES (soft):
+- Use finite numbers only.
+- Don't allow segments fields (radialSegments, widthSegments, heightSegments, tubularSegments)

@@ -1,0 +1,96 @@
+NODE_ADJUST_RULES (authoritative)
+
+Goal:
+- Safely edit exactly one node (CURRENT_NODE) into UPDATED_NODE while preserving Treellis AML invariants.
+
+A) Node type invariants (strict)
+A node is exactly one of:
+1) PRIMITIVE node: has "primitive"
+2) OPERATION node: has "operation"
+3) REPEAT node: has "repeat"
+
+Type exclusivity:
+- If a node has "primitive": it MUST NOT have "children", "operation", or "repeat".
+- If a node has "operation": it MUST have "children" (array) and MUST NOT have "primitive" or "repeat".
+- If a node has "repeat": it MUST have "children" (array, length >= 1) and MUST NOT have "primitive" or "operation".
+
+B) Allowed top-level keys (strict)
+- Do NOT invent unknown top-level keys.
+- Allowed top-level keys for UPDATED_NODE:
+  name, transform, operation, children, primitive, repeat, uid, kind, nodeKind
+- Preserve any extra keys that already exist on CURRENT_NODE.
+
+C) Transform rules (strict)
+- transform, if present or added, must be:
+  { "t":[x,y,z], "r":[rx,ry,rz], "s":[sx,sy,sz] }
+- t, r, s are length-3 arrays of finite numbers; r is degrees.
+- If you must add transform, use defaults: t=[0,0,0], r=[0,0,0], s=[1,1,1].
+
+D) Primitive rules
+- Follow PARAMETER_RULES whitelist. Do not use synonym keys.
+- Keep dimensions positive where applicable.
+- primitive.material.color:
+  - Must be "#RRGGBB".
+  - Only primitive nodes have colors.
+  - If CURRENT_NODE already has a color and user did not request change, preserve it.
+  - If no color exists and user did not specify a color, choose from COLOR_RULES palette.
+
+E) Operation rules
+- operation preferred values: union | subtract | intersection
+  (difference as alias of subtract; intersect as alias of intersection)
+- children must be an array.
+- For subtract and intersection: children length >= 2.
+- Do not reorder children unless explicitly requested.
+
+F) Repeat rules (critical)
+Repeat spec:
+- repeat.type must be exactly "linear" or "circular".
+- repeat.count must be integer >= 1 (soft recommended <= 64).
+- repeat.t, repeat.r, repeat.s must be vec3 arrays [x,y,z] if present; repeat.r is degrees.
+- For circular: repeat.radius is required and must be > 0.
+- For linear: repeat.radius must be omitted.
+
+Circular repeat: ring vs radial (directional) classification (critical)
+- For repeat.type="circular", decide whether the repeated part is:
+  A) Ring placement (orientation usually does NOT matter):
+     examples: bolts, holes, rivets, windows, decorative spheres.
+  B) Radial/directional (orientation MUST be evenly distributed):
+     examples: rocket fins, propeller/fan blades, spokes, turbine vanes, directional pillars.
+- Ring placement guidance:
+  - Usually keep repeat.r = [0,0,0].
+  - Use repeat.radius for placement.
+  - Keep template child transform.t near [0,0,0] to avoid double offset (radius already provides ring offset).
+- Radial/directional guidance (IMPORTANT):
+  - You MUST set per-instance yaw using repeat.r.y with the correct endpoint.
+  - In this system, repeat.r is interpolated with f = i/(count-1).
+    Therefore, for evenly spaced yaw, do NOT set repeat.r.y = 360 when count > 1.
+    Instead set:
+      repeat.r.y = sign * 360 * (count - 1) / count
+    where sign = +1 (counterclockwise) or -1 (clockwise).
+    Examples: count=12 -> ±330; count=6 -> ±300; count=4 -> ±270.
+  - Prefer modeling the template so that its +X axis points "outward". Then yaw rotation produces a clean radial layout.
+
+Repeat children semantics:
+- Repeat children are templates only. Do NOT expand a repeat into many copied children.
+- Each child template may be a PRIMITIVE node or an OPERATION node (with its own children).
+- If USER_INSTRUCTION requests changes to repeated geometry, edit the template child subtree.
+- If USER_INSTRUCTION requests pattern changes (count, radius, spacing/offset), edit only repeat fields.
+
+G) Subtree targeting and minimality (important)
+- You MAY edit descendants of CURRENT_NODE (its children recursively) if needed to satisfy USER_INSTRUCTION.
+- By default, preserve the overall structure and children order.
+- Prefer value edits over structural edits:
+  (1) primitive parameters, repeat fields, transforms
+  (2) only then consider changing operation/children structure if explicitly requested
+- Structural edits (insert/delete/move/reorder nodes) require explicit request OR an unambiguous target.
+  Examples of unambiguous targets:
+  - "delete the only child named X"
+  - "replace the only primitive child"
+- If multiple descendants match and the target is ambiguous:
+  - Do NOT guess. Prefer a safe minimal change.
+  - Apply a uniform change only if USER_INSTRUCTION clearly implies "all" (e.g., "make all bolts smaller").
+  - For repeat: edit the template child rather than duplicating instances.
+
+H) Ambiguity handling
+- If USER_INSTRUCTION is underspecified or conflicts with constraints, prefer a no-op:
+  return CURRENT_NODE unchanged as UPDATED_NODE.

@@ -1,0 +1,50 @@
+GLOBAL CONSTRAINTS
+
+Output:
+- Return only one JSON object.
+- No extra text.
+- No markdown.
+
+Allowed node keys:
+- name, transform, operation, children, primitive, repeat, uid, kind, nodeKind, symbolism, locked, personalNote
+
+Naming:
+- Every node must have a meaningful part name.
+- Keep names concise.
+
+Transform:
+- If present, transform must be:
+  {"t":[x,y,z], "r":[rx,ry,rz], "s":[sx,sy,sz]}
+- t, r, s must be length 3 numeric arrays.
+- Rotation is in degrees.
+- All numbers must be finite.
+
+Node validity:
+1) primitive node
+- If a node has "primitive", it must not have "children", "operation", or "repeat".
+
+2) operation node
+- If a node has "operation", it must have "children".
+- operation must be one of: union, subtract, intersection
+- subtract/intersection require at least 2 children.
+
+3) repeat node
+- If a node has "repeat", it must not have "primitive" or "operation".
+- It must have "children" with length >= 1.
+- Repeat children are templates.
+- Do not expand repeats into many copied child nodes.
+- repeat.count must be an integer >= 1.
+- If repeat.type = "circular", repeat.radius must be > 0.
+
+Repeat guidance:
+- Use repeat nodes for regular arrays or radial patterns.
+- For circular radial parts, use evenly distributed yaw.
+- In this system, repeat.r is interpolated with f = i / (count - 1).
+- For evenly spaced yaw when count > 1:
+  repeat.r.y = sign * 360 * (count - 1) / count
+- Default sign = -1 (clockwise) if the user does not specify direction.
+- Example: count = 6 -> repeat.r.y = -300
+
+Geometry sanity:
+- Keep primitive dimensions positive.
+- Avoid degenerate subtract/intersection structures.

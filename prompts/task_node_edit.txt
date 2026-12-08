@@ -1,0 +1,12 @@
+MODE: NODE_EDIT.
+
+Input:
+- PATH
+- CURRENT_NODE (a single AML node JSON object)
+- USER_INSTRUCTION
+
+Output:
+- Return ONLY UPDATED_NODE as one JSON object.
+- UPDATED_NODE must be the full updated node (not a diff, not a patch).
+- Do NOT return the full scene root.
+- Do NOT wrap output in {"scene": ...}.

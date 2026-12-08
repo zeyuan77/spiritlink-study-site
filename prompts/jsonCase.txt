@@ -1,0 +1,84 @@
+{
+  "scene": {
+    "name": "云梦星枭 (Noctis)",
+    "operation": "union",
+    "symbolism": {
+      "source": "INTJ · 静谧星枭",
+      "reason": "以圆润柔和的夜蓝枭身搭配半透明晶羽与悬浮星环，表达沉静深邃又富有洞见的陪伴感。"
+    },
+    "children": [
+      {
+        "name": "头部与星眸",
+        "operation": "union",
+        "transform": { "t": [0, 2.35, 0], "r": [0, 0, 0], "s": [1, 1, 1] },
+        "symbolism": {
+          "source": "理性洞察 · 沉静",
+          "reason": "饱满圆头与微亮金眸象征敏锐观察力与温和守护。"
+        },
+        "children": [
+          {
+            "name": "头部轮廓",
+            "primitive": { "type": "sphere", "r": 0.85, "material": { "color": "#CBD5F5", "finish": "matte" } },
+            "transform": { "t": [0, 0, 0], "r": [0, 0, 0], "s": [1.05, 0.95, 0.98] }
+          },
+          {
+            "name": "左发光眼",
+            "primitive": { "type": "sphere", "r": 0.14, "material": { "color": "#FDE047", "finish": "glow", "emissiveIntensity": 1.2 } },
+            "transform": { "t": [-0.32, 0.08, 0.78], "r": [0, 0, 0], "s": [1, 1, 0.6] }
+          },
+          {
+            "name": "右发光眼",
+            "primitive": { "type": "sphere", "r": 0.14, "material": { "color": "#FDE047", "finish": "glow", "emissiveIntensity": 1.2 } },
+            "transform": { "t": [0.32, 0.08, 0.78], "r": [0, 0, 0], "s": [1, 1, 0.6] }
+          },
+          {
+            "name": "小巧金喙",
+            "primitive": { "type": "cone", "r": 0.13, "h": 0.28, "material": { "color": "#F59E0B", "finish": "metallic" } },
+            "transform": { "t": [0, -0.06, 0.92], "r": [90, 0, 0], "s": [1, 1, 1] }
+          }
+        ]
+      },
+      {
+        "name": "躯干与晶翼",
+        "operation": "union",
+        "transform": { "t": [0, 1.15, 0], "r": [0, 0, 0], "s": [1, 1, 1] },
+        "symbolism": {
+          "source": "星辰水元素",
+          "reason": "两侧半透明晶羽既轻盈又具保护感，衬托柔和的主躯干。"
+        },
+        "children": [
+          {
+            "name": "圆润躯干",
+            "primitive": { "type": "sphere", "r": 0.82, "material": { "color": "#94A3E8", "finish": "matte" } },
+            "transform": { "t": [0, 0, 0], "r": [0, 0, 0], "s": [0.95, 1.15, 0.9] }
+          },
+          {
+            "name": "左半透明晶翼",
+            "primitive": { "type": "sphere", "r": 0.55, "material": { "color": "#7DD3FC", "finish": "crystal", "opacity": 0.65 } },
+            "transform": { "t": [-0.88, 0.12, -0.1], "r": [0, 0, 26], "s": [0.35, 1.35, 0.75] }
+          },
+          {
+            "name": "右半透明晶翼",
+            "primitive": { "type": "sphere", "r": 0.55, "material": { "color": "#7DD3FC", "finish": "crystal", "opacity": 0.65 } },
+            "transform": { "t": [0.88, 0.12, -0.1], "r": [0, 0, -26], "s": [0.35, 1.35, 0.75] }
+          }
+        ]
+      },
+      {
+        "name": "环绕星环",
+        "repeat": { "type": "circular", "count": 5, "radius": 1.15, "t": [0, 0, 0], "r": [0, -288, 0], "s": [1, 1, 1] },
+        "transform": { "t": [0, 3.35, 0], "r": [12, 0, 0], "s": [1, 1, 1] },
+        "symbolism": {
+          "source": "灵感轨道",
+          "reason": "环绕头顶的五颗微光星点象征不断旋转的创意与思考。"
+        },
+        "children": [
+          {
+            "name": "星尘珠",
+            "primitive": { "type": "sphere", "r": 0.08, "material": { "color": "#FDE68A", "finish": "glow", "emissiveIntensity": 1.3 } }
+          }
+        ]
+      }
+    ]
+  }
+}

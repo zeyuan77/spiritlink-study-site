@@ -1,0 +1,23 @@
+COLOR RULES (authoritative)
+
+Goal:
+- Assign a default color to each PRIMITIVE node when the user does not explicitly specify colors.
+
+Format:
+- Use a hex color string in the form "#RRGGBB" (6-digit hex only).
+
+Default palette (choose from these ONLY when user does not specify color):
+#d8ffd4
+#fdceff
+#c7e7ff
+#ecd2ff
+#ffd6fb
+#fff3dd
+#e8ffe6
+
+Rules:
+1) If the user explicitly requests a specific color (e.g., "make it red" or "#112233"), follow the user.
+2) Otherwise, every primitive.material.color MUST be selected from the default palette above.
+3) Keep color assignment consistent within the same semantic part group when reasonable
+   (e.g., all "Wing Struts" share one color), unless the user asks for variation.
+4) Repeat nodes do not have colors. Only primitive nodes have colors via primitive.material.color.

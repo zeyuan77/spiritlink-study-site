@@ -1,0 +1,793 @@
+{
+  "scene": {
+    "name": "星汐灵狐 (Lumina)",
+    "operation": "union",
+    "symbolism": {
+      "source": "INFP · 星辰幻晶灵狐",
+      "reason": "柔雾星狐主身结合切面蓝晶耳尖、胸口灵心与悬浮星芒光环，表达内省温柔却蕴藏星穹想象力的精神体。"
+    },
+    "children": [
+      {
+        "name": "头部与星眸",
+        "operation": "union",
+        "transform": {
+          "t": [
+            0,
+            2.55,
+            0.12
+          ],
+          "r": [
+            0,
+            0,
+            0
+          ],
+          "s": [
+            1,
+            1,
+            1
+          ]
+        },
+        "symbolism": {
+          "source": "温柔治愈 · 敏感细腻",
+          "reason": "眼里的星光，象征温柔与倾听。"
+        },
+        "children": [
+          {
+            "name": "头颅主体",
+            "primitive": {
+              "type": "sphere",
+              "r": 0.9,
+              "material": {
+                "color": "#EEF5FF",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                0,
+                0
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1.06,
+                0.96,
+                1
+              ]
+            }
+          },
+          {
+            "name": "柔和吻部",
+            "primitive": {
+              "type": "sphere",
+              "r": 0.33,
+              "material": {
+                "color": "#FFFFFF",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                -0.18,
+                0.78
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1.14,
+                0.76,
+                0.85
+              ]
+            }
+          },
+          {
+            "name": "银灰鼻尖",
+            "primitive": {
+              "type": "sphere",
+              "r": 0.085,
+              "material": {
+                "color": "#475569",
+                "finish": "metallic"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                -0.1,
+                1.03
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1.1,
+                0.85,
+                0.8
+              ]
+            }
+          },
+          {
+            "name": "左星眸",
+            "primitive": {
+              "type": "sphere",
+              "r": 0.145,
+              "material": {
+                "color": "#60A5FA",
+                "finish": "glow",
+                "emissiveIntensity": 1.15
+              }
+            },
+            "transform": {
+              "t": [
+                -0.36,
+                0.08,
+                0.81
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                0.95,
+                1.15,
+                0.58
+              ]
+            }
+          },
+          {
+            "name": "右星眸",
+            "primitive": {
+              "type": "sphere",
+              "r": 0.145,
+              "material": {
+                "color": "#60A5FA",
+                "finish": "glow",
+                "emissiveIntensity": 1.15
+              }
+            },
+            "transform": {
+              "t": [
+                0.36,
+                0.08,
+                0.81
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                0.95,
+                1.15,
+                0.58
+              ]
+            }
+          },
+          {
+            "name": "左颊柔晕",
+            "primitive": {
+              "type": "sphere",
+              "r": 0.13,
+              "material": {
+                "color": "#FBCFE8",
+                "finish": "crystal",
+                "opacity": 0.7
+              }
+            },
+            "transform": {
+              "t": [
+                -0.56,
+                -0.14,
+                0.67
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1.2,
+                0.68,
+                0.38
+              ]
+            }
+          },
+          {
+            "name": "右颊柔晕",
+            "primitive": {
+              "type": "sphere",
+              "r": 0.13,
+              "material": {
+                "color": "#FBCFE8",
+                "finish": "crystal",
+                "opacity": 0.7
+              }
+            },
+            "transform": {
+              "t": [
+                0.56,
+                -0.14,
+                0.67
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1.2,
+                0.68,
+                0.38
+              ]
+            }
+          },
+          {
+            "name": "额间金星印记",
+            "primitive": {
+              "type": "star",
+              "r": 0.16,
+              "d": 0.05,
+              "material": {
+                "color": "#FFD166",
+                "finish": "glow",
+                "emissiveIntensity": 1.35
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                0.44,
+                0.86
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "幻晶双耳",
+        "operation": "union",
+        "transform": {
+          "t": [
+            0,
+            3.42,
+            0.04
+          ],
+          "r": [
+            0,
+            0,
+            0
+          ],
+          "s": [
+            1,
+            1,
+            1
+          ]
+        },
+        "symbolism": {
+          "source": "灵狐原型 · 敏锐直觉 (N)",
+          "reason": "灵狐耳基与多面切面蓝水晶耳尖组合，象征对灵感、情绪与细节的敏锐捕捉。"
+        },
+        "children": [
+          {
+            "name": "左耳基部",
+            "primitive": {
+              "type": "cone",
+              "r": 0.33,
+              "h": 0.88,
+              "material": {
+                "color": "#DCEBFF",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                -0.55,
+                0.16,
+                0
+              ],
+              "r": [
+                0,
+                0,
+                22
+              ],
+              "s": [
+                0.86,
+                1,
+                0.65
+              ]
+            }
+          },
+          {
+            "name": "左耳切面水晶尖",
+            "primitive": {
+              "type": "crystal",
+              "r": 0.22,
+              "h": 1.7,
+              "material": {
+                "color": "#7CC4FF",
+                "finish": "crystal",
+                "opacity": 0.68
+              }
+            },
+            "transform": {
+              "t": [
+                -0.73,
+                0.62,
+                0
+              ],
+              "r": [
+                0,
+                15,
+                22
+              ],
+              "s": [
+                0.85,
+                1,
+                0.72
+              ]
+            }
+          },
+          {
+            "name": "右耳基部",
+            "primitive": {
+              "type": "cone",
+              "r": 0.33,
+              "h": 0.88,
+              "material": {
+                "color": "#DCEBFF",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0.55,
+                0.16,
+                0
+              ],
+              "r": [
+                0,
+                0,
+                -22
+              ],
+              "s": [
+                0.86,
+                1,
+                0.65
+              ]
+            }
+          },
+          {
+            "name": "右耳切面水晶尖",
+            "primitive": {
+              "type": "crystal",
+              "r": 0.22,
+              "h": 1.7,
+              "material": {
+                "color": "#7CC4FF",
+                "finish": "crystal",
+                "opacity": 0.68
+              }
+            },
+            "transform": {
+              "t": [
+                0.73,
+                0.62,
+                0
+              ],
+              "r": [
+                0,
+                -15,
+                -22
+              ],
+              "s": [
+                0.85,
+                1,
+                0.72
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "星冠悬浮光环",
+        "operation": "union",
+        "transform": {
+          "t": [
+            0,
+            4.22,
+            -0.02
+          ],
+          "r": [
+            10,
+            0,
+            0
+          ],
+          "s": [
+            1,
+            1,
+            1
+          ]
+        },
+        "symbolism": {
+          "source": "星辰月光 · 理想主义",
+          "reason": "金色星环与五颗倒角微光星芒环绕头顶，象征永不熄灭的内在浪漫宇宙。"
+        },
+        "children": [
+          {
+            "name": "主金星环",
+            "primitive": {
+              "type": "torus",
+              "r": 0.74,
+              "t": 0.04,
+              "material": {
+                "color": "#FFD166",
+                "finish": "metallic"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                0,
+                0
+              ],
+              "r": [
+                90,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "星芒环绕阵列",
+            "repeat": {
+              "type": "circular",
+              "count": 5,
+              "radius": 1.02,
+              "t": [
+                0,
+                0,
+                0
+              ],
+              "r": [
+                0,
+                -288,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            },
+            "children": [
+              {
+                "name": "微光五角星",
+                "primitive": {
+                  "type": "star",
+                  "r": 0.13,
+                  "d": 0.045,
+                  "material": {
+                    "color": "#BAE6FD",
+                    "finish": "glow",
+                    "emissiveIntensity": 1.35
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "身体与灵心核",
+        "operation": "union",
+        "transform": {
+          "t": [
+            0,
+            1.18,
+            0
+          ],
+          "r": [
+            0,
+            0,
+            0
+          ],
+          "s": [
+            1,
+            1,
+            1
+          ]
+        },
+        "symbolism": {
+          "source": "内倾守护 (I) · 温暖情感 (F)",
+          "reason": "云绒围领守护着胸口幻彩灵心，象征外表沉静而内心炽热温柔。"
+        },
+        "children": [
+          {
+            "name": "躯干主体",
+            "primitive": {
+              "type": "sphere",
+              "r": 0.78,
+              "material": {
+                "color": "#E2EEFF",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                0,
+                0
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                0.92,
+                1.12,
+                0.88
+              ]
+            }
+          },
+          {
+            "name": "云绒围领",
+            "primitive": {
+              "type": "torus",
+              "r": 0.55,
+              "t": 0.2,
+              "material": {
+                "color": "#FFFFFF",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                0.62,
+                0.05
+              ],
+              "r": [
+                82,
+                0,
+                0
+              ],
+              "s": [
+                1.05,
+                1,
+                0.85
+              ]
+            }
+          },
+          {
+            "name": "胸口幻彩灵心",
+            "primitive": {
+              "type": "heart",
+              "r": 0.26,
+              "d": 0.1,
+              "material": {
+                "color": "#A5B4FC",
+                "finish": "iridescent",
+                "emissiveIntensity": 0.35
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                0.2,
+                0.72
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "左前爪",
+            "primitive": {
+              "type": "sphere",
+              "r": 0.22,
+              "material": {
+                "color": "#FFFFFF",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                -0.45,
+                -0.58,
+                0.42
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                0.9,
+                0.78,
+                1.25
+              ]
+            }
+          },
+          {
+            "name": "右前爪",
+            "primitive": {
+              "type": "sphere",
+              "r": 0.22,
+              "material": {
+                "color": "#FFFFFF",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0.45,
+                -0.58,
+                0.42
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                0.9,
+                0.78,
+                1.25
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "幻彩星尾与流光环",
+        "operation": "union",
+        "transform": {
+          "t": [
+            0,
+            1.15,
+            -0.82
+          ],
+          "r": [
+            -18,
+            0,
+            0
+          ],
+          "s": [
+            1,
+            1,
+            1
+          ]
+        },
+        "symbolism": {
+          "source": "双鱼梦境 · 自由随性 (P)",
+          "reason": "珠光流彩尾身与多面水晶尾尖轻盈上扬，传递不受拘束的浪漫创造力。"
+        },
+        "children": [
+          {
+            "name": "珠光蓬尾身",
+            "primitive": {
+              "type": "sphere",
+              "r": 0.54,
+              "material": {
+                "color": "#8BB8FF",
+                "finish": "iridescent"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                0.28,
+                -0.35
+              ],
+              "r": [
+                -28,
+                0,
+                0
+              ],
+              "s": [
+                0.82,
+                1.48,
+                0.85
+              ]
+            }
+          },
+          {
+            "name": "切面水晶尾尖",
+            "primitive": {
+              "type": "crystal",
+              "r": 0.34,
+              "h": 1.55,
+              "material": {
+                "color": "#C4B5FD",
+                "finish": "crystal",
+                "opacity": 0.68,
+                "emissiveIntensity": 0.42
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                1.06,
+                -0.8
+              ],
+              "r": [
+                -32,
+                0,
+                0
+              ],
+              "s": [
+                0.95,
+                1,
+                0.95
+              ]
+            }
+          },
+          {
+            "name": "星辉尾环",
+            "primitive": {
+              "type": "torus",
+              "r": 0.46,
+              "t": 0.035,
+              "material": {
+                "color": "#FFD166",
+                "finish": "metallic"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                0.72,
+                -0.6
+              ],
+              "r": [
+                62,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+SPIRIT DESIGN, MATERIAL & SYMBOLISM RULES (SpiritLink x Treellis)
+
+1. Creature & Spirit Design Principles:
+- Design a charming, cohesive, collectible-toy / fantasy 3D spirit creature centered around X=0, standing/floating nicely above Y=0 (roughly Y in [0.3, 4.5]).
+- Organize the assembly tree into clear semantic subassemblies (depth 1~2), e.g.:
+  - Head & Expression (face, glowing eyes, cheeks, forehead gem)
+  - Ears / Horns / Crown
+  - Floating Halo / Wings / Accessories (great place for repeat nodes!)
+  - Body & Spirit Core (torso, collar/scarf, paws/feet, chest core)
+  - Tail / Aura Orbits
+- Keep bilateral parts (left/right ears, eyes, paws, wings) symmetric across X=0 (opposite X coordinates and opposite Z/Y rotation signs).
+- Favor smooth, appealing proportions using spheres (stretched via transform.s), cones, cylinders, and torus rings; avoid chaotic floating disconnected cubes unless deliberately styled as cyber-crystal shards.
+
+2. Rich Material Finishes (primitive.material) & Crafted Primitives:
+- Make good use of our high-craft primitives when fitting: "crystal" (faceted gemstones/horns/ear tips), "star" (beveled stars), "crescent" (crescent moons), "heart" (chest spirit hearts), and "wing" (swept fantasy wings/fins extending toward +X).
+- Every primitive's material supports:
+  - "color": "#RRGGBB" (harmonious pastel, jewel, or cyberpunk palette matching USER_PERSONA_PROFILE)
+  - "finish": one of "matte" | "crystal" | "glow" | "metallic" | "iridescent"
+    * "matte": soft blind-box vinyl look for main head, body, paws, fluffy tail base
+    * "crystal": translucent glass/crystal look for ear tips, horns, wings, spirit cores, tail tips (optional "opacity": 0.5~0.8)
+    * "iridescent": pearl / aurora iridescent sheen for magical bodies, tails, butterfly wings, floating prisms
+    * "glow": luminous energy parts for eyes, forehead marks, halos, floating star orbs (optional "emissiveIntensity": 0.9~1.6)
+    * "metallic": delicate gold/silver accents for rings, collars, crowns, mecha joints
+- Combine at least 2~3 finishes across the spirit for visual depth.
+
+3. Symbolic Explainability (symbolism):
+- Attach a concise Chinese "symbolism" object to the root node AND to each major semantic subassembly node (depth 1):
+  "symbolism": {
+    "source": "<which MBTI/trait/element/archetype inspired this part, <= 18 Chinese chars>",
+    "reason": "<1 warm sentence in Chinese explaining why this shape/color/material reflects the user>"
+  }
+- Node names should also be clear, evocative Chinese names (e.g., "幻晶双耳", "星冠光环", "胸口灵核").
+- Treat MBTI/zodiac/elements purely as creative aesthetic inspiration, never as psychological diagnosis.
+
+4. Respect Locked Parts:
+- If LOCKED_PARTS are listed or a node has "locked": true in CURRENT_SCENE, preserve that node and its entire subtree untouched.

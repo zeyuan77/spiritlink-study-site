@@ -1,0 +1,4 @@
+MODE: EDIT.
+You will be given CURRENT_SCENE. Apply the user instruction to CURRENT_SCENE.
+Preserve all unspecified parts, including names, transforms, children structure, and any unknown fields.
+Return the FULL updated scene root JSON object (not a diff).

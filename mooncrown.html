@@ -1,0 +1,546 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>灵相</title><style>:root {
+  --bg:        #030309;
+  --ivory:     #fbf8f0;
+  --cream:     #f4ece0;
+  --gold:      #c6a46a;
+  --gold-soft: #d4b896;
+  --gold-dim:  #8b6b37;
+  --silver:    #c8c6d6;
+  --pearl:     #ede9f5;
+  --wine:      #5b1824;
+  --blush:     #ddbbb5;
+  --black:     #0b0909;
+  --text:      #1c1a1a;
+  --muted:     #7a7268;
+  --line:      rgba(28,26,26,.13);
+  --wline:     rgba(255,255,255,.16);
+  --max:       1200px;
+  --narrow:    960px;
+  --hdr:       68px;
+  --serif:     'Cormorant Garamond', Georgia, 'Songti SC', 'STSong', '宋体', serif;
+  --sans:      -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Canvas layers */
+.hero canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+#bg { z-index: 1; }
+#fx { z-index: 3; }
+
+/* Slow push-in zoom */
+.hero-scene-zoom {
+  position: absolute;
+  inset: 0;
+  animation: sceneZoom 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes sceneZoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.055); }
+}
+
+/* Moon emblem layer */
+.emblem-layer {
+  position: absolute;
+  z-index: 2;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.emblem {
+  width: clamp(240px, 32vw, 430px);
+  height: auto;
+  opacity: 0;
+  animation: emblemReveal 3.8s cubic-bezier(.2,.8,.2,1) .7s forwards;
+}
+@keyframes emblemReveal {
+  0%   { opacity:0; transform:scale(.88) translateY(12px); filter:blur(8px); }
+  60%  { opacity:.2; }
+  100% { opacity:.21; transform:scale(1) translateY(0); filter:blur(0); }
+}
+
+/* English brand animation text */
+.hero-brand {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.title-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: .75em;
+}
+.title-glow {
+  position: absolute; left:50%; top:50%;
+  transform: translate(-50%,-50%);
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(40px,5.8vw,84px);
+  letter-spacing: .18em;
+  color: rgba(200,172,124,.2);
+  filter: blur(24px);
+  opacity: 0;
+  animation: glowIn 2.4s ease-out 2.85s forwards;
+  display: block;
+  pointer-events: none;
+}
+.title-glow2 {
+  position: absolute; left:50%; top:50%;
+  transform: translate(-50%,-50%);
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(40px,5.8vw,84px);
+  letter-spacing: .18em;
+  color: rgba(200,198,225,.15);
+  filter: blur(10px);
+  opacity: 0;
+  animation: glow2In 2s ease-out 3.2s forwards;
+  display: block;
+  pointer-events: none;
+}
+@keyframes glowIn  { 0%{opacity:0;filter:blur(42px)} 100%{opacity:1;filter:blur(24px)} }
+@keyframes glow2In { 0%{opacity:0;filter:blur(20px)} 100%{opacity:1;filter:blur(10px)} }
+
+.title {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(40px, 5.8vw, 84px);
+  letter-spacing: .18em;
+  line-height: 1;
+  white-space: nowrap;
+  background: linear-gradient(148deg,
+    #7878a0 0%, #bbbace 10%, #eee9f8 25%,
+    #c9a87c 38%, #f0ecf8 52%, #c8c6d8 66%,
+    #eeeaf8 80%, #9090b8 100%
+  );
+  background-size: 260% 260%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  filter: blur(16px);
+  animation:
+    titleReveal 2.2s cubic-bezier(.12,1,.28,1) 2.85s forwards,
+    titleShimmer 6s ease-in-out 7s infinite;
+}
+@keyframes titleReveal {
+  0%   { opacity:0; filter:blur(16px); letter-spacing:.46em; }
+  50%  { opacity:.6; filter:blur(5px); }
+  100% { opacity:1;  filter:blur(0);   letter-spacing:.18em; }
+}
+@keyframes titleShimmer {
+  0%,100%{background-position:0% 50%} 50%{background-position:100% 50%}
+}
+
+.brand-divider {
+  width: 0; height: 1px;
+  margin: 0 auto .9em;
+  background: linear-gradient(90deg,
+    transparent, rgba(188,186,204,.32) 22%,
+    rgba(212,184,148,.48) 50%,
+    rgba(188,186,204,.32) 78%, transparent
+  );
+  animation: divGrow .95s ease-out 4.3s forwards;
+}
+@keyframes divGrow { to { width: clamp(80px,13vw,160px); } }
+
+.brand-subtitle {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(9px,1.05vw,14.5px);
+  letter-spacing: .56em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #8080a2,#d4b290,#c0bed2,#d4b290,#8080a2);
+  background-size: 300% auto;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  margin-bottom: .9em;
+  animation: subReveal 1.4s cubic-bezier(.38,0,.2,1) 4.45s forwards,
+             subShimmer 5s ease-in-out 7.5s infinite;
+}
+@keyframes subReveal  { 0%{opacity:0;letter-spacing:.95em;filter:blur(7px)} 100%{opacity:1;letter-spacing:.56em;filter:blur(0)} }
+@keyframes subShimmer { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+.brand-tagline {
+  font-family: var(--serif);
+  font-weight: 300; font-style: italic;
+  font-size: clamp(9px,.9vw,13px);
+  letter-spacing: .24em;
+  color: rgba(172,170,196,.58);
+  opacity: 0;
+  animation: tagReveal 1.3s ease-out 5.55s forwards;
+}
+@keyframes tagReveal { 0%{opacity:0;transform:translateY(9px);filter:blur(5px)} 100%{opacity:1;transform:none;filter:blur(0)} }
+
+/* Chinese CTA layer */
+body,p{margin:0}.hero{min-height:0;height:100dvh;background:#090912}.title,.title-glow,.title-glow2{font-family:SimSun,serif}@media(prefers-reduced-motion:reduce){.title,.brand-subtitle,.emblem{animation:none;opacity:1;filter:none}.emblem{opacity:.2}}</style><section class="hero" id="heroMain">
+
+    <!-- Starfield canvas -->
+    <canvas id="bg"></canvas>
+    <!-- Particle FX canvas -->
+    <canvas id="fx"></canvas>
+
+    <!-- Scene zoom wrapper (applied to non-canvas elements) -->
+    <div class="hero-scene-zoom"></div>
+
+    <!-- Moon Crown Emblem SVG -->
+    <div class="emblem-layer">
+      <svg class="emblem"
+        viewBox="-135 -220 270 368"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true">
+        <defs>
+          <radialGradient id="moonG" cx="24%" cy="20%" r="68%">
+            <stop offset="0%"   stop-color="#F8F6FF" stop-opacity=".94"/>
+            <stop offset="25%"  stop-color="#D4D0E8" stop-opacity=".82"/>
+            <stop offset="52%"  stop-color="#ACA8C2" stop-opacity=".46"/>
+            <stop offset="78%"  stop-color="#5A5870" stop-opacity=".12"/>
+            <stop offset="100%" stop-color="#181822" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="pearlG" cx="28%" cy="22%">
+            <stop offset="0%"  stop-color="#FFFFFF"/>
+            <stop offset="48%" stop-color="#EDE9F8"/>
+            <stop offset="100%" stop-color="#BCBACF"/>
+          </radialGradient>
+          <radialGradient id="champG" cx="28%" cy="22%">
+            <stop offset="0%"  stop-color="#FFF8F0"/>
+            <stop offset="48%" stop-color="#D4B292"/>
+            <stop offset="100%" stop-color="#A08860"/>
+          </radialGradient>
+          <filter id="sg" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="haloF" x="-90%" y="-90%" width="280%" height="280%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="24"/>
+          </filter>
+        </defs>
+        <circle cx="0" cy="32" r="115" fill="rgba(175,170,215,0.15)" filter="url(#haloF)"/>
+        <circle cx="0" cy="32" r="108" fill="none" stroke="rgba(190,186,218,0.1)" stroke-width="22" filter="url(#haloF)"/>
+        <circle cx="0" cy="32" r="98" fill="url(#moonG)" filter="url(#sg)"/>
+        <path d="M -70,-50 A 98,98 0 0,1 0,-66 A 98,98 0 0,1 62,-34" fill="none" stroke="rgba(220,216,240,0.22)" stroke-width="0.8" stroke-linecap="round"/>
+        <!-- Crown base arc -->
+        <path d="M -58,-72 Q -30,-80 0,-82 Q 30,-80 58,-72" fill="none" stroke="rgba(212,180,140,0.65)" stroke-width="2.3" stroke-linecap="round"/>
+        <!-- Crown spires -->
+        <path d="M -58,-72 L -44,-174 L -30,-72" fill="none" stroke="rgba(212,180,140,0.60)" stroke-width="1.9" stroke-linejoin="miter"/>
+        <path d="M -30,-72 L -17,-130 L -4,-72"  fill="none" stroke="rgba(190,188,208,0.55)" stroke-width="1.6" stroke-linejoin="miter"/>
+        <path d="M -4,-72 L 0,-198 L 4,-72"      fill="none" stroke="rgba(212,180,140,0.70)" stroke-width="2.3" stroke-linejoin="miter"/>
+        <path d="M 4,-72 L 17,-130 L 30,-72"     fill="none" stroke="rgba(190,188,208,0.55)" stroke-width="1.6" stroke-linejoin="miter"/>
+        <path d="M 30,-72 L 44,-174 L 58,-72"    fill="none" stroke="rgba(212,180,140,0.60)" stroke-width="1.9" stroke-linejoin="miter"/>
+        <!-- Gems -->
+        <circle cx="0"  cy="-198" r="5.8" fill="url(#champG)" filter="url(#sg)" opacity=".88"/>
+        <circle cx="0"  cy="-198" r="2.3" fill="rgba(255,255,255,.58)"/>
+        <circle cx="-44" cy="-174" r="4.8" fill="url(#pearlG)" filter="url(#sg)" opacity=".84"/>
+        <circle cx="-44" cy="-174" r="1.9" fill="rgba(255,255,255,.52)"/>
+        <circle cx="44" cy="-174" r="4.8" fill="url(#pearlG)" filter="url(#sg)" opacity=".84"/>
+        <circle cx="44" cy="-174" r="1.9" fill="rgba(255,255,255,.52)"/>
+        <circle cx="-17" cy="-130" r="3.6" fill="url(#champG)" filter="url(#sg)" opacity=".78"/>
+        <circle cx="17"  cy="-130" r="3.6" fill="url(#champG)" filter="url(#sg)" opacity=".78"/>
+        <circle cx="-42" cy="-73" r="2.3" fill="url(#champG)" opacity=".7"/>
+        <circle cx="-22" cy="-75" r="1.9" fill="url(#pearlG)" opacity=".66"/>
+        <circle cx="0"   cy="-77" r="2.5" fill="url(#champG)" opacity=".72"/>
+        <circle cx="22"  cy="-75" r="1.9" fill="url(#pearlG)" opacity=".66"/>
+        <circle cx="42"  cy="-73" r="2.3" fill="url(#champG)" opacity=".7"/>
+        <!-- Diamonds -->
+        <path d="M -110,20 L -105,13 L -100,20 L -105,27 Z" fill="rgba(238,236,252,.44)" filter="url(#sg)"/>
+        <path d="M 92,-48 L 97,-55 L 102,-48 L 97,-41 Z"    fill="rgba(212,180,148,.42)" filter="url(#sg)"/>
+        <path d="M 82,66 L 86,60 L 90,66 L 86,72 Z"         fill="rgba(218,215,235,.36)"/>
+        <path d="M -88,62 L -84,56 L -80,62 L -84,68 Z"     fill="rgba(212,180,148,.35)"/>
+        <circle cx="-120" cy="-8"  r="1.5" fill="rgba(238,236,252,.48)" filter="url(#sg)"/>
+        <circle cx="116"  cy="-28" r="1.4" fill="rgba(212,180,148,.48)" filter="url(#sg)"/>
+        <circle cx="0"    cy="-210" r="1.8" fill="rgba(238,236,252,.52)" filter="url(#sg)"/>
+        <line x1="0" y1="-205" x2="0" y2="-216" stroke="rgba(212,180,148,.26)" stroke-width=".7" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- English brand animation -->
+    <div class="hero-brand">
+      <div class="title-wrap">
+        <span class="title-glow"  aria-hidden="true">灵相</span>
+        <span class="title-glow2" aria-hidden="true">灵相</span>
+        <p class="title">灵相</p>
+      </div>
+      <div class="brand-divider"></div>
+      <p class="brand-subtitle">SpiritLink</p>
+      
+    </div>
+
+    </section><script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function(){
+  const bg  = document.getElementById('bg');
+  const fx  = document.getElementById('fx');
+  if (!bg || !fx) return;
+  const bgX = bg.getContext('2d');
+  const fxX = fx.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0;
+
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    [bg, fx].forEach(c => {
+      c.width  = W * dpr;
+      c.height = H * dpr;
+      c.style.width  = W + 'px';
+      c.style.height = H + 'px';
+      c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+    });
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const T0  = Date.now();
+  const now = () => Date.now() - T0;
+
+  /* ── Stars ── */
+  const NSTARS = 220;
+  const stars  = [];
+  for (let i = 0; i < NSTARS; i++) {
+    const tp = Math.random();
+    stars.push({
+      xF: Math.random(), yF: Math.random(), x: 0, y: 0,
+      r: .18 + Math.random() * 1.4,
+      base: .1 + Math.random() * .62,
+      ph: Math.random() * 6.28,
+      spd: .3 + Math.random() * .9,
+      dxF: (Math.random() - .5) * .000038,
+      dyF: -.000012 - Math.random() * .000022,
+      type: tp < .07 ? 'glint' : tp < .115 ? 'bright' : 'dot',
+      gph: Math.random() * 6.28
+    });
+  }
+
+  /* ── Moonlight dust ── */
+  const NDUST = 80;
+  const dust  = [];
+  function mkDust(fresh) {
+    return {
+      xF: Math.random(), yF: fresh ? Math.random() : 1.06,
+      r: .35 + Math.random() * 1.4,
+      op: .02 + Math.random() * .18,
+      dxF: (Math.random() - .5) * .000095,
+      dyF: -.00006 - Math.random() * .00018,
+      ph: Math.random() * 6.28,
+      age: fresh ? Math.floor(Math.random() * 480) : 0,
+      max: 260 + Math.floor(Math.random() * 400)
+    };
+  }
+  for (let i = 0; i < NDUST; i++) dust.push(mkDust(true));
+
+  /* ── Sweep ── */
+  let swOn = false, swT = 0, swNext = 5800;
+
+  /* ── Draw background ── */
+  function drawBg(t) {
+    bgX.clearRect(0, 0, W, H);
+    const fi = Math.min(1, t / 1000);
+
+    for (const s of stars) {
+      s.xF += s.dxF; s.yF += s.dyF;
+      if (s.xF < 0) s.xF += 1; if (s.xF > 1) s.xF -= 1;
+      if (s.yF < -.005) s.yF += 1; if (s.yF > 1.005) s.yF -= 1;
+      s.x = s.xF * W; s.y = s.yF * H;
+
+      const tw = .4 + .6 * Math.sin(t * .001 * s.spd + s.ph);
+      const a  = s.base * tw * fi;
+
+      if (s.type === 'glint') {
+        const g  = .42 + .58 * Math.sin(t * .0019 * s.spd + s.gph);
+        const sz = 2.0 + g * 4.2;
+        bgX.save(); bgX.globalAlpha = a * g * .88;
+        bgX.strokeStyle = '#EDE9F8'; bgX.lineWidth = .62;
+        bgX.beginPath();
+        bgX.moveTo(s.x - sz, s.y); bgX.lineTo(s.x + sz, s.y);
+        bgX.moveTo(s.x, s.y - sz); bgX.lineTo(s.x, s.y + sz);
+        bgX.stroke();
+        const sd = sz * .42;
+        bgX.globalAlpha = a * g * .42;
+        bgX.strokeStyle = 'rgba(212,180,148,.85)'; bgX.lineWidth = .48;
+        bgX.beginPath();
+        bgX.moveTo(s.x - sd, s.y - sd); bgX.lineTo(s.x + sd, s.y + sd);
+        bgX.moveTo(s.x + sd, s.y - sd); bgX.lineTo(s.x - sd, s.y + sd);
+        bgX.stroke(); bgX.restore();
+      } else if (s.type === 'bright') {
+        const gr = bgX.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 9.5);
+        gr.addColorStop(0, `rgba(238,236,250,${a})`);
+        gr.addColorStop(.42, `rgba(212,180,148,${a * .18})`);
+        gr.addColorStop(1, 'rgba(0,0,0,0)');
+        bgX.fillStyle = gr;
+        bgX.beginPath(); bgX.arc(s.x, s.y, s.r * 9.5, 0, 6.28); bgX.fill();
+      }
+      bgX.beginPath(); bgX.arc(s.x, s.y, s.r, 0, 6.28);
+      bgX.fillStyle = `rgba(215,212,232,${a})`;
+      bgX.fill();
+    }
+
+    for (const d of dust) {
+      d.xF += d.dxF + .000022 * Math.sin(t * .0008 + d.ph);
+      d.yF += d.dyF; d.age++;
+      if (d.yF < -.01 || d.age > d.max) { Object.assign(d, mkDust(false)); continue; }
+      const lo = Math.sin(d.age / d.max * Math.PI);
+      bgX.beginPath(); bgX.arc(d.xF * W, d.yF * H, d.r, 0, 6.28);
+      bgX.fillStyle = `rgba(198,194,220,${d.op * lo * fi})`;
+      bgX.fill();
+    }
+
+    if (t > swNext && !swOn) { swOn = true; swT = t; swNext = t + 4800 + Math.random() * 3500; }
+    if (swOn) {
+      const sp = (t - swT) / 2400;
+      if (sp >= 1) { swOn = false; } else {
+        const cx = W * (sp * 1.6 - .28);
+        const sg = bgX.createLinearGradient(cx - 95, 0, cx + 95, H * .5);
+        sg.addColorStop(0, 'rgba(194,190,215,0)');
+        sg.addColorStop(.5, `rgba(194,190,215,${.030 * Math.sin(sp * Math.PI)})`);
+        sg.addColorStop(1, 'rgba(194,190,215,0)');
+        bgX.fillStyle = sg; bgX.fillRect(0, 0, W, H);
+      }
+    }
+  }
+
+  /* ── Text particle class ── */
+  let particles = [], particlesOk = false, ambients = [];
+  const GATHER_START = 1700, GATHER_DUR = 1400;
+  const CSS_START = 2850, CSS_FADE = 1000;
+
+  class Ptcl {
+    constructor(tx, ty) {
+      const a = Math.random() * 6.28, d = 155 + Math.random() * 310;
+      this.x = tx + Math.cos(a) * d; this.y = ty + Math.sin(a) * d;
+      this.tx = tx; this.ty = ty;
+      this.sz = .45 + Math.random() * 1.45;
+      this.dl = Math.random() * .40;
+      const ci = Math.random();
+      if (ci < .33) { this.r=212; this.g=180; this.b=148; }
+      else if (ci < .65) { this.r=242; this.g=240; this.b=252; }
+      else { this.r=188; this.g=186; this.b=208; }
+      this.sp = Math.random() * 6.28;
+      this.op = 0;
+    }
+    update(p) {
+      const ep = Math.max(0, (p - this.dl) / (1 - this.dl));
+      const e = 1 - Math.pow(1 - Math.min(1, ep), 2.8);
+      this.x += (this.tx - this.x) * e * .092;
+      this.y += (this.ty - this.y) * e * .092;
+      this.op = Math.min(.84, ep * 2.4);
+    }
+    draw(ctx, am) {
+      const a = this.op * am;
+      if (a < .012) return;
+      const spark = Math.max(0, Math.sin(now() * .0024 + this.sp) - .55) / .45;
+      if (spark > 0) {
+        const g = ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,this.sz*6.5);
+        g.addColorStop(0, `rgba(${this.r},${this.g},${this.b},${a*.42})`);
+        g.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(this.x,this.y,this.sz*6.5,0,6.28); ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(this.x,this.y,this.sz*(1+spark*.28),0,6.28);
+      ctx.fillStyle = `rgba(${this.r},${this.g},${this.b},${a})`;
+      ctx.fill();
+    }
+  }
+
+  async function initParticles() {
+    await document.fonts.ready;
+    await new Promise(r => setTimeout(r, 200));
+
+    const el = document.querySelector('.title');
+    if (!el) return;
+    const rc = el.getBoundingClientRect();
+    const cx = rc.left + rc.width  / 2;
+    const cy = rc.top  + rc.height / 2;
+
+    ambients = Array.from({length:54}, () => ({
+      x: cx + (Math.random() - .5) * rc.width  * 1.6,
+      y: cy + (Math.random() - .5) * rc.height * 2.8,
+      sz: .38 + Math.random() * 1.85,
+      ph: Math.random() * 6.28,
+      period: 1700 + Math.random() * 2600,
+      champ: Math.random() < .40
+    }));
+
+    const oc = document.createElement('canvas');
+    oc.width = W; oc.height = H;
+    const ox = oc.getContext('2d');
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    ox.font = `300 ${fs}px 'SimSun', serif`;
+    ox.fillStyle = '#fff';
+    ox.textAlign = 'center'; ox.textBaseline = 'middle';
+    ox.fillText('灵相', cx, cy);
+
+    const id  = ox.getImageData(0, 0, W, H).data;
+    const pts = [];
+    const str = Math.max(3, Math.round(W / 340));
+    for (let x = 0; x < W; x += str)
+      for (let y = 0; y < H; y += str)
+        if (id[(y * W + x) * 4 + 3] > 105) pts.push({x, y});
+
+    for (let i = pts.length-1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i+1));
+      [pts[i], pts[j]] = [pts[j], pts[i]];
+    }
+    const N = Math.min(pts.length, 580);
+    particles = pts.slice(0, N).map(p => new Ptcl(p.x, p.y));
+    particlesOk = true;
+  }
+
+  function drawFx(t) {
+    fxX.clearRect(0, 0, W, H);
+
+    if (t > 1600 && ambients.length) {
+      const aFi = Math.min(1, (t - 1600) / 1100);
+      for (const a of ambients) {
+        const phi = (t / a.period + a.ph) % (Math.PI * 2);
+        const op  = Math.max(0, Math.sin(phi)) * .46 * aFi;
+        if (op < .015) continue;
+        const col = a.champ ? '212,180,148' : '206,202,228';
+        const sz  = a.sz * 2.9;
+        fxX.save(); fxX.globalAlpha = op;
+        fxX.strokeStyle = `rgb(${col})`; fxX.lineWidth = .52;
+        fxX.beginPath();
+        fxX.moveTo(a.x - sz, a.y); fxX.lineTo(a.x + sz, a.y);
+        fxX.moveTo(a.x, a.y - sz); fxX.lineTo(a.x, a.y + sz);
+        fxX.stroke(); fxX.restore();
+        fxX.beginPath(); fxX.arc(a.x, a.y, a.sz * .62, 0, 6.28);
+        fxX.fillStyle = `rgba(${col},${op})`; fxX.fill();
+      }
+    }
+
+    if (particlesOk && t > GATHER_START) {
+      const gp   = Math.min(1, (t - GATHER_START) / GATHER_DUR);
+      const fade = t > CSS_START ? Math.max(0, 1 - (t - CSS_START) / CSS_FADE) : 1;
+      if (fade > .008)
+        for (const p of particles) { p.update(gp); p.draw(fxX, fade); }
+    }
+  }
+
+  function loop() {
+    const t = now();
+    drawBg(t); drawFx(t);
+    requestAnimationFrame(loop);
+  }
+
+  initParticles();
+  loop();
+})();</script></html>

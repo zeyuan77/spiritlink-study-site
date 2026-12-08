@@ -1,0 +1,68 @@
+SpiritLink Treellis Symbolic-AML JSON FORMAT
+
+Output exactly one JSON object:
+- either a NODE
+- or {"scene": NODE}
+
+Every NODE must have:
+- "name": string (concise, meaningful part name, Chinese preferred)
+
+Optional metadata on any NODE:
+- "symbolism": { "source": string, "reason": string } (recommended on root and major subassemblies)
+- "locked": boolean (preserve if true)
+- "personalNote": string (user's personal memory note; always preserve untouched)
+
+A NODE must be exactly one of:
+
+1) operation node
+- required: "name", "operation", "children"
+- optional: "transform", "symbolism", "locked"
+- "operation" must be one of: "union", "subtract", "intersection"
+- "children" must be an array of NODE
+- union: children >= 1
+- subtract/intersection: children >= 2
+- must not contain "primitive" or "repeat"
+
+2) primitive node
+- required: "name", "primitive"
+- optional: "transform", "symbolism", "locked"
+- must not contain "children", "operation", or "repeat"
+- primitive.type must be one of:
+  "cube", "sphere", "cylinder", "torus", "cone", "crystal", "star", "crescent", "heart", "wing"
+- parameter keys:
+  cube: w,h,d
+  sphere: r
+  cylinder: r,h
+  torus: r,t
+  cone: r,h
+  crystal: r,h (faceted octahedron crystal)
+  star: r,d (beveled 5-point star)
+  crescent: r,d (beveled crescent moon)
+  heart: r,d (beveled smooth heart)
+  wing: w,h,d (swept fantasy wing/fin extending toward +X)
+- all geometric parameters must be positive
+- primitive.material:
+  {
+    "color": "#RRGGBB",
+    "finish": "matte" | "crystal" | "glow" | "metallic" | "iridescent",
+    "opacity": number (optional, 0.2~1.0),
+    "emissiveIntensity": number (optional, 0~2.0)
+  }
+
+3) repeat node
+- required: "name", "repeat", "children"
+- optional: "transform", "symbolism", "locked"
+- must not contain "primitive" or "operation"
+- children length >= 1
+- children are template NODEs; do not expand repeated instances into copied child nodes
+- repeat.type must be "linear" or "circular"
+- repeat.count must be integer >= 1
+- repeat.t, repeat.r, repeat.s must be length 3 numeric arrays
+- repeat.radius is required when repeat.type = "circular"
+
+transform, if present:
+{"t":[x,y,z], "r":[rx,ry,rz], "s":[sx,sy,sz]}
+- each is a length 3 numeric array
+- rotation values are in degrees
+
+Return JSON only. No comments. No markdown fences. No explanation outside the JSON object.

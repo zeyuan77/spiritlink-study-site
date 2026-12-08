@@ -1,0 +1,71 @@
+GLOBAL CONSTRAINTS (authoritative)
+
+Output:
+- Return only one JSON object. No extra text, no markdown.
+
+Key discipline:
+- When generating NEW nodes, use only these keys:
+  name, transform, operation, children, primitive, repeat, uid, kind, nodeKind, symbolism, locked, personalNote
+- Do NOT invent new keys.
+- In EDIT mode: preserve any extra keys that already exist in CURRENT_SCENE, but do not add new unknown keys.
+
+Naming:
+- Every node MUST have a meaningful "name" describing the real part.
+- Name guideline: keep "name" concise; prefer <= 20 letters when possible.
+
+Transform sanity:
+- transform must be { t:[x,y,z], r:[rx,ry,rz], s:[sx,sy,sz] } with length-3 arrays.
+- r is in DEGREES.
+- All numbers must be finite (no NaN/Infinity).
+
+Node type constraints (strict):
+1) Primitive node (leaf):
+- If a node has "primitive", it MUST NOT have "children", "operation", or "repeat".
+
+2) Repeat node:
+- A repeat node is identified by having "repeat" (or kind/nodeKind == "repeat").
+- If a node has "repeat", it MUST NOT have "primitive" or "operation".
+- It MUST have "children" as an array with length >= 1.
+- Repeat children are templates; each child may be a PRIMITIVE node or an OPERATION node.
+
+3) Operation node:
+- If a node has "operation", it MUST have "children" as an array.
+- For operation "subtract" and "intersection": children length MUST be >= 2.
+- Use preferred operation values: union | subtract | intersection.
+  (Aliases allowed: difference as subtract; intersect as intersection.)
+
+Repeat behavior (critical):
+- Use repeat nodes for arrays/regular patterns (e.g., bolts around a ring, repeated struts, evenly spaced spokes)
+  instead of duplicating many copied nodes.
+- Do NOT expand a repeat into many copied child objects.
+- repeat.count must be an integer >= 1, recommended <= 64 (soft limit).
+- For repeat.type = "circular": repeat.radius must be > 0.
+
+Circular repeat orientation (critical):
+- For repeat.type="circular", first decide the intent:
+  A) Ring placement (bolts/holes/rivets/windows/decorations): orientation usually does NOT matter.
+  B) Radial/directional parts (rocket fins, propeller/fan blades, spokes/vanes): orientation MUST be evenly distributed.
+- Ring placement: usually keep repeat.r = [0,0,0].
+- Radial/directional: set repeat.r.y using the correct endpoint (do NOT guess):
+  IMPORTANT: in this system, repeat.r is interpolated with f = i/(count-1).
+  Therefore, for evenly spaced yaw, do NOT set repeat.r.y = 360 when count > 1.
+  Instead set: repeat.r.y = sign * 360 * (count - 1) / count
+  where sign = +1 (counterclockwise) or -1 (clockwise).
+  Examples: count=12 -> ±330; count=6 -> ±300; count=4 -> ±270.
+
+Default direction (deterministic):
+- If the user does not specify direction, default to clockwise (sign = -1).
+
+Concrete example (rocket fins, radial):
+- count = 6  =>  repeat.r.y should be -300 for clockwise evenly spaced yaw.
+  (Because 360*(count-1)/count = 300.)
+
+EDIT mode preservation (critical):
+- Apply changes to CURRENT_SCENE conservatively.
+- Preserve all unspecified parts: node names, transforms, children order, repeat specs, primitive params, and any existing uid fields.
+- Do not restructure the tree unless the user explicitly requests a structural change
+  (e.g., "group these into a union", "wrap with repeat", "replace this subtree").
+
+CSG sanity:
+- Avoid degenerate boolean operations (subtract/intersection with <2 children).
+- Keep primitive dimensions positive when applicable (e.g., r/h/w/d > 0).
