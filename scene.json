@@ -1,20 +1,23 @@
 {
   "scene": {
     "name": "星汐灵狐 (Lumina)",
+    "pack": "fox",
+    "packVersion": 1,
     "operation": "union",
     "symbolism": {
-      "source": "INFP · 星辰幻晶灵狐",
-      "reason": "柔雾星狐主身结合切面蓝晶耳尖、胸口灵心与悬浮星芒光环，表达内省温柔却蕴藏星穹想象力的精神体。"
+      "source": "星汐灵狐",
+      "reason": "把你讲过的小愿望，藏进这条星光里。"
     },
     "children": [
       {
+        "zone": "head",
         "name": "头部与星眸",
         "operation": "union",
         "transform": {
           "t": [
             0,
-            2.55,
-            0.12
+            2.45,
+            0.15
           ],
           "r": [
             0,
@@ -27,26 +30,23 @@
             1
           ]
         },
-        "symbolism": {
-          "source": "温柔治愈 · 敏感细腻",
-          "reason": "眼里的星光，象征温柔与倾听。"
-        },
         "children": [
           {
-            "name": "头颅主体",
+            "name": "绒面与口鼻",
             "primitive": {
-              "type": "sphere",
-              "r": 0.9,
+              "type": "spirit",
+              "rig": "fox",
+              "part": "mask",
               "material": {
-                "color": "#EEF5FF",
+                "color": "#FFFBF3",
                 "finish": "matte"
               }
             },
             "transform": {
               "t": [
                 0,
-                0,
-                0
+                0.016,
+                0.04
               ],
               "r": [
                 0,
@@ -54,201 +54,32 @@
                 0
               ],
               "s": [
-                1.06,
-                0.96,
+                1,
+                1,
                 1
               ]
+            },
+            "symbolism": {
+              "source": "绒面与口鼻",
+              "reason": "眼里留一片安静的地方，等你慢慢说。"
             }
           },
           {
-            "name": "柔和吻部",
+            "name": "左星眸 · 虹膜",
             "primitive": {
-              "type": "sphere",
-              "r": 0.33,
+              "type": "spirit",
+              "rig": "fox",
+              "part": "eye_L",
               "material": {
-                "color": "#FFFFFF",
+                "color": "#69CDFB",
                 "finish": "matte"
               }
             },
             "transform": {
               "t": [
-                0,
-                -0.18,
-                0.78
-              ],
-              "r": [
-                0,
-                0,
-                0
-              ],
-              "s": [
-                1.14,
-                0.76,
-                0.85
-              ]
-            }
-          },
-          {
-            "name": "银灰鼻尖",
-            "primitive": {
-              "type": "sphere",
-              "r": 0.085,
-              "material": {
-                "color": "#475569",
-                "finish": "metallic"
-              }
-            },
-            "transform": {
-              "t": [
-                0,
-                -0.1,
-                1.03
-              ],
-              "r": [
-                0,
-                0,
-                0
-              ],
-              "s": [
-                1.1,
-                0.85,
-                0.8
-              ]
-            }
-          },
-          {
-            "name": "左星眸",
-            "primitive": {
-              "type": "sphere",
-              "r": 0.145,
-              "material": {
-                "color": "#60A5FA",
-                "finish": "glow",
-                "emissiveIntensity": 1.15
-              }
-            },
-            "transform": {
-              "t": [
-                -0.36,
-                0.08,
-                0.81
-              ],
-              "r": [
-                0,
-                0,
-                0
-              ],
-              "s": [
-                0.95,
-                1.15,
-                0.58
-              ]
-            }
-          },
-          {
-            "name": "右星眸",
-            "primitive": {
-              "type": "sphere",
-              "r": 0.145,
-              "material": {
-                "color": "#60A5FA",
-                "finish": "glow",
-                "emissiveIntensity": 1.15
-              }
-            },
-            "transform": {
-              "t": [
-                0.36,
-                0.08,
-                0.81
-              ],
-              "r": [
-                0,
-                0,
-                0
-              ],
-              "s": [
-                0.95,
-                1.15,
-                0.58
-              ]
-            }
-          },
-          {
-            "name": "左颊柔晕",
-            "primitive": {
-              "type": "sphere",
-              "r": 0.13,
-              "material": {
-                "color": "#FBCFE8",
-                "finish": "crystal",
-                "opacity": 0.7
-              }
-            },
-            "transform": {
-              "t": [
-                -0.56,
-                -0.14,
-                0.67
-              ],
-              "r": [
-                0,
-                0,
-                0
-              ],
-              "s": [
-                1.2,
-                0.68,
-                0.38
-              ]
-            }
-          },
-          {
-            "name": "右颊柔晕",
-            "primitive": {
-              "type": "sphere",
-              "r": 0.13,
-              "material": {
-                "color": "#FBCFE8",
-                "finish": "crystal",
-                "opacity": 0.7
-              }
-            },
-            "transform": {
-              "t": [
-                0.56,
-                -0.14,
-                0.67
-              ],
-              "r": [
-                0,
-                0,
-                0
-              ],
-              "s": [
-                1.2,
-                0.68,
-                0.38
-              ]
-            }
-          },
-          {
-            "name": "额间金星印记",
-            "primitive": {
-              "type": "star",
-              "r": 0.16,
-              "d": 0.05,
-              "material": {
-                "color": "#FFD166",
-                "finish": "glow",
-                "emissiveIntensity": 1.35
-              }
-            },
-            "transform": {
-              "t": [
-                0,
-                0.44,
-                0.86
+                -0.383,
+                0.034,
+                0.7723
               ],
               "r": [
                 0,
@@ -261,198 +92,26 @@
                 1
               ]
             }
-          }
-        ]
-      },
-      {
-        "name": "幻晶双耳",
-        "operation": "union",
-        "transform": {
-          "t": [
-            0,
-            3.42,
-            0.04
-          ],
-          "r": [
-            0,
-            0,
-            0
-          ],
-          "s": [
-            1,
-            1,
-            1
-          ]
-        },
-        "symbolism": {
-          "source": "灵狐原型 · 敏锐直觉 (N)",
-          "reason": "灵狐耳基与多面切面蓝水晶耳尖组合，象征对灵感、情绪与细节的敏锐捕捉。"
-        },
-        "children": [
+          },
           {
-            "name": "左耳基部",
+            "name": "左绒眉",
             "primitive": {
-              "type": "cone",
-              "r": 0.33,
-              "h": 0.88,
+              "type": "spirit",
+              "rig": "fox",
+              "part": "brow_L",
               "material": {
-                "color": "#DCEBFF",
+                "color": "#C28C88",
                 "finish": "matte"
               }
             },
             "transform": {
               "t": [
-                -0.55,
-                0.16,
-                0
+                -0.4295,
+                0.0818,
+                0.6468
               ],
               "r": [
                 0,
-                0,
-                22
-              ],
-              "s": [
-                0.86,
-                1,
-                0.65
-              ]
-            }
-          },
-          {
-            "name": "左耳切面水晶尖",
-            "primitive": {
-              "type": "crystal",
-              "r": 0.22,
-              "h": 1.7,
-              "material": {
-                "color": "#7CC4FF",
-                "finish": "crystal",
-                "opacity": 0.68
-              }
-            },
-            "transform": {
-              "t": [
-                -0.73,
-                0.62,
-                0
-              ],
-              "r": [
-                0,
-                15,
-                22
-              ],
-              "s": [
-                0.85,
-                1,
-                0.72
-              ]
-            }
-          },
-          {
-            "name": "右耳基部",
-            "primitive": {
-              "type": "cone",
-              "r": 0.33,
-              "h": 0.88,
-              "material": {
-                "color": "#DCEBFF",
-                "finish": "matte"
-              }
-            },
-            "transform": {
-              "t": [
-                0.55,
-                0.16,
-                0
-              ],
-              "r": [
-                0,
-                0,
-                -22
-              ],
-              "s": [
-                0.86,
-                1,
-                0.65
-              ]
-            }
-          },
-          {
-            "name": "右耳切面水晶尖",
-            "primitive": {
-              "type": "crystal",
-              "r": 0.22,
-              "h": 1.7,
-              "material": {
-                "color": "#7CC4FF",
-                "finish": "crystal",
-                "opacity": 0.68
-              }
-            },
-            "transform": {
-              "t": [
-                0.73,
-                0.62,
-                0
-              ],
-              "r": [
-                0,
-                -15,
-                -22
-              ],
-              "s": [
-                0.85,
-                1,
-                0.72
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "name": "星冠悬浮光环",
-        "operation": "union",
-        "transform": {
-          "t": [
-            0,
-            4.22,
-            -0.02
-          ],
-          "r": [
-            10,
-            0,
-            0
-          ],
-          "s": [
-            1,
-            1,
-            1
-          ]
-        },
-        "symbolism": {
-          "source": "星辰月光 · 理想主义",
-          "reason": "金色星环与五颗倒角微光星芒环绕头顶，象征永不熄灭的内在浪漫宇宙。"
-        },
-        "children": [
-          {
-            "name": "主金星环",
-            "primitive": {
-              "type": "torus",
-              "r": 0.74,
-              "t": 0.04,
-              "material": {
-                "color": "#FFD166",
-                "finish": "metallic"
-              }
-            },
-            "transform": {
-              "t": [
-                0,
-                0,
-                0
-              ],
-              "r": [
-                90,
                 0,
                 0
               ],
@@ -464,19 +123,25 @@
             }
           },
           {
-            "name": "星芒环绕阵列",
-            "repeat": {
-              "type": "circular",
-              "count": 5,
-              "radius": 1.02,
+            "name": "右星眸 · 虹膜",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "eye_R",
+              "material": {
+                "color": "#69CDFB",
+                "finish": "matte"
+              }
+            },
+            "transform": {
               "t": [
-                0,
-                0,
-                0
+                0.383,
+                0.034,
+                0.7723
               ],
               "r": [
                 0,
-                -288,
+                0,
                 0
               ],
               "s": [
@@ -484,19 +149,527 @@
                 1,
                 1
               ]
+            }
+          },
+          {
+            "name": "右绒眉",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "brow_R",
+              "material": {
+                "color": "#C28C88",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0.4295,
+                0.0818,
+                0.6468
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "莓色鼻尖",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "nose",
+              "material": {
+                "color": "#3E2539",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                -0.166,
+                0.986
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "微笑弧",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "mouth",
+              "material": {
+                "color": "#542A3E",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                -0.244,
+                0.9229
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "左颊绒",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "cheeks_L",
+              "material": {
+                "color": "#FFF5E5",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                -0.7841,
+                -0.1531,
+                0.305
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "右颊绒",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "cheeks_R",
+              "material": {
+                "color": "#FFF5E5",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0.7841,
+                -0.1511,
+                0.305
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "风卷额发",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "fringe",
+              "material": {
+                "color": "#FFFBF3",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                0.673,
+                0.383
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "月光颈绒",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "nape",
+              "material": {
+                "color": "#FFF6EA",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                0.0722,
+                -0.4002
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "左耳 · 月绒尖耳",
+            "slot": "leftEar",
+            "choice": "point",
+            "operation": "union",
+            "transform": {
+              "t": [
+                -0.60243,
+                0.54913,
+                0.00727
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            },
+            "symbolism": {
+              "source": "左耳 · 月绒尖耳",
+              "reason": "侧耳听一听，那些还没说完的故事。"
             },
             "children": [
               {
-                "name": "微光五角星",
+                "name": "左月绒尖耳",
                 "primitive": {
-                  "type": "star",
-                  "r": 0.13,
-                  "d": 0.045,
+                  "type": "spirit",
+                  "rig": "fox",
+                  "part": "outer_point_L",
                   "material": {
-                    "color": "#BAE6FD",
-                    "finish": "glow",
-                    "emissiveIntensity": 1.35
+                    "color": "#FFF3DC",
+                    "finish": "matte"
                   }
+                },
+                "transform": {
+                  "t": [
+                    0.13143,
+                    -0.13113,
+                    -0.04227
+                  ],
+                  "r": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "s": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "symbolism": {
+                  "source": "左月绒尖耳",
+                  "reason": "侧耳听一听，那些还没说完的故事。"
+                }
+              },
+              {
+                "name": "左耳内绒",
+                "primitive": {
+                  "type": "spirit",
+                  "rig": "fox",
+                  "part": "pink_point_L",
+                  "material": {
+                    "color": "#FFB69E",
+                    "finish": "matte"
+                  }
+                },
+                "transform": {
+                  "t": [
+                    0.13143,
+                    -0.13113,
+                    -0.04227
+                  ],
+                  "r": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "s": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "symbolism": {
+                  "source": "左耳内绒",
+                  "reason": "侧耳听一听，那些还没说完的故事。"
+                }
+              },
+              {
+                "name": "左耳坠",
+                "primitive": {
+                  "type": "spirit",
+                  "rig": "fox",
+                  "part": "drop_point_L",
+                  "material": {
+                    "color": "#7FAFEB",
+                    "finish": "glow",
+                    "emissiveIntensity": 0.32
+                  }
+                },
+                "transform": {
+                  "t": [
+                    -0.26287,
+                    0.26227,
+                    0.08453
+                  ],
+                  "r": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "s": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "symbolism": {
+                  "source": "左耳坠",
+                  "reason": "侧耳听一听，那些还没说完的故事。"
+                }
+              }
+            ]
+          },
+          {
+            "name": "右耳 · 月绒尖耳",
+            "slot": "rightEar",
+            "choice": "point",
+            "operation": "union",
+            "transform": {
+              "t": [
+                0.60243,
+                0.54913,
+                0.00727
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            },
+            "symbolism": {
+              "source": "右耳 · 月绒尖耳",
+              "reason": "让心里的声音也有机会被听见。"
+            },
+            "children": [
+              {
+                "name": "右月绒尖耳",
+                "primitive": {
+                  "type": "spirit",
+                  "rig": "fox",
+                  "part": "outer_point_R",
+                  "material": {
+                    "color": "#FFF3DC",
+                    "finish": "matte"
+                  }
+                },
+                "transform": {
+                  "t": [
+                    -0.13143,
+                    -0.13113,
+                    -0.04227
+                  ],
+                  "r": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "s": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "symbolism": {
+                  "source": "右月绒尖耳",
+                  "reason": "让心里的声音也有机会被听见。"
+                }
+              },
+              {
+                "name": "右耳内绒",
+                "primitive": {
+                  "type": "spirit",
+                  "rig": "fox",
+                  "part": "pink_point_R",
+                  "material": {
+                    "color": "#FFB69E",
+                    "finish": "matte"
+                  }
+                },
+                "transform": {
+                  "t": [
+                    -0.13143,
+                    -0.13113,
+                    -0.04227
+                  ],
+                  "r": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "s": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "symbolism": {
+                  "source": "右耳内绒",
+                  "reason": "让心里的声音也有机会被听见。"
+                }
+              },
+              {
+                "name": "右耳坠",
+                "primitive": {
+                  "type": "spirit",
+                  "rig": "fox",
+                  "part": "drop_point_R",
+                  "material": {
+                    "color": "#7FAFEB",
+                    "finish": "glow",
+                    "emissiveIntensity": 0.32
+                  }
+                },
+                "transform": {
+                  "t": [
+                    0.26287,
+                    0.26227,
+                    0.08453
+                  ],
+                  "r": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "s": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "symbolism": {
+                  "source": "右耳坠",
+                  "reason": "让心里的声音也有机会被听见。"
+                }
+              }
+            ]
+          },
+          {
+            "name": "额饰 · 额间星印",
+            "slot": "mark",
+            "choice": "star",
+            "operation": "union",
+            "transform": {
+              "t": [
+                0,
+                0.334,
+                0.7436
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            },
+            "symbolism": {
+              "source": "额饰 · 额间星印",
+              "reason": "把一个小愿望留在眉心。"
+            },
+            "children": [
+              {
+                "name": "额间星印",
+                "primitive": {
+                  "type": "spirit",
+                  "rig": "fox",
+                  "part": "mark_star",
+                  "material": {
+                    "color": "#ECB65B",
+                    "finish": "metallic"
+                  }
+                },
+                "transform": {
+                  "t": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "r": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "s": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "symbolism": {
+                  "source": "额间星印",
+                  "reason": "把一个小愿望留在眉心。"
                 }
               }
             ]
@@ -504,13 +677,14 @@
         ]
       },
       {
-        "name": "身体与灵心核",
+        "zone": "body",
+        "name": "身体与灵心",
         "operation": "union",
         "transform": {
           "t": [
             0,
-            1.18,
-            0
+            1.17,
+            0.06
           ],
           "r": [
             0,
@@ -523,26 +697,23 @@
             1
           ]
         },
-        "symbolism": {
-          "source": "内倾守护 (I) · 温暖情感 (F)",
-          "reason": "云绒围领守护着胸口幻彩灵心，象征外表沉静而内心炽热温柔。"
-        },
         "children": [
           {
-            "name": "躯干主体",
+            "name": "胸腹与脊背",
             "primitive": {
-              "type": "sphere",
-              "r": 0.78,
+              "type": "spirit",
+              "rig": "fox",
+              "part": "torso",
               "material": {
-                "color": "#E2EEFF",
+                "color": "#FFF3DC",
                 "finish": "matte"
               }
             },
             "transform": {
               "t": [
                 0,
-                0,
-                0
+                0.039,
+                -0.06
               ],
               "r": [
                 0,
@@ -550,58 +721,57 @@
                 0
               ],
               "s": [
-                0.92,
-                1.12,
-                0.88
-              ]
-            }
-          },
-          {
-            "name": "云绒围领",
-            "primitive": {
-              "type": "torus",
-              "r": 0.55,
-              "t": 0.2,
-              "material": {
-                "color": "#FFFFFF",
-                "finish": "matte"
-              }
-            },
-            "transform": {
-              "t": [
-                0,
-                0.62,
-                0.05
-              ],
-              "r": [
-                82,
-                0,
-                0
-              ],
-              "s": [
-                1.05,
                 1,
-                0.85
+                1,
+                1
               ]
             }
           },
           {
-            "name": "胸口幻彩灵心",
+            "name": "左后腿",
             "primitive": {
-              "type": "heart",
-              "r": 0.26,
-              "d": 0.1,
+              "type": "spirit",
+              "rig": "fox",
+              "part": "hip_L",
               "material": {
-                "color": "#A5B4FC",
-                "finish": "iridescent",
-                "emissiveIntensity": 0.35
+                "color": "#FFF3DC",
+                "finish": "matte"
               }
             },
             "transform": {
               "t": [
+                -0.473,
+                -0.4616,
+                -0.166
+              ],
+              "r": [
                 0,
-                0.2,
-                0.72
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "左前腿",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "limb_L",
+              "material": {
+                "color": "#FFF3DC",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                -0.343,
+                0.315,
+                0.218
               ],
               "r": [
                 0,
@@ -618,164 +788,22 @@
           {
             "name": "左前爪",
             "primitive": {
-              "type": "sphere",
-              "r": 0.22,
+              "type": "spirit",
+              "rig": "fox",
+              "part": "foot_L",
               "material": {
-                "color": "#FFFFFF",
+                "color": "#FFF7EC",
                 "finish": "matte"
               }
             },
             "transform": {
               "t": [
-                -0.45,
-                -0.58,
-                0.42
+                -0.247,
+                -0.786,
+                0.5764
               ],
               "r": [
                 0,
-                0,
-                0
-              ],
-              "s": [
-                0.9,
-                0.78,
-                1.25
-              ]
-            }
-          },
-          {
-            "name": "右前爪",
-            "primitive": {
-              "type": "sphere",
-              "r": 0.22,
-              "material": {
-                "color": "#FFFFFF",
-                "finish": "matte"
-              }
-            },
-            "transform": {
-              "t": [
-                0.45,
-                -0.58,
-                0.42
-              ],
-              "r": [
-                0,
-                0,
-                0
-              ],
-              "s": [
-                0.9,
-                0.78,
-                1.25
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "name": "幻彩星尾与流光环",
-        "operation": "union",
-        "transform": {
-          "t": [
-            0,
-            1.15,
-            -0.82
-          ],
-          "r": [
-            -18,
-            0,
-            0
-          ],
-          "s": [
-            1,
-            1,
-            1
-          ]
-        },
-        "symbolism": {
-          "source": "双鱼梦境 · 自由随性 (P)",
-          "reason": "珠光流彩尾身与多面水晶尾尖轻盈上扬，传递不受拘束的浪漫创造力。"
-        },
-        "children": [
-          {
-            "name": "珠光蓬尾身",
-            "primitive": {
-              "type": "sphere",
-              "r": 0.54,
-              "material": {
-                "color": "#8BB8FF",
-                "finish": "iridescent"
-              }
-            },
-            "transform": {
-              "t": [
-                0,
-                0.28,
-                -0.35
-              ],
-              "r": [
-                -28,
-                0,
-                0
-              ],
-              "s": [
-                0.82,
-                1.48,
-                0.85
-              ]
-            }
-          },
-          {
-            "name": "切面水晶尾尖",
-            "primitive": {
-              "type": "crystal",
-              "r": 0.34,
-              "h": 1.55,
-              "material": {
-                "color": "#C4B5FD",
-                "finish": "crystal",
-                "opacity": 0.68,
-                "emissiveIntensity": 0.42
-              }
-            },
-            "transform": {
-              "t": [
-                0,
-                1.06,
-                -0.8
-              ],
-              "r": [
-                -32,
-                0,
-                0
-              ],
-              "s": [
-                0.95,
-                1,
-                0.95
-              ]
-            }
-          },
-          {
-            "name": "星辉尾环",
-            "primitive": {
-              "type": "torus",
-              "r": 0.46,
-              "t": 0.035,
-              "material": {
-                "color": "#FFD166",
-                "finish": "metallic"
-              }
-            },
-            "transform": {
-              "t": [
-                0,
-                0.72,
-                -0.6
-              ],
-              "r": [
-                62,
                 0,
                 0
               ],
@@ -785,8 +813,541 @@
                 1
               ]
             }
+          },
+          {
+            "name": "右后腿",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "hip_R",
+              "material": {
+                "color": "#FFF3DC",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0.473,
+                -0.4616,
+                -0.166
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "右前腿",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "limb_R",
+              "material": {
+                "color": "#FFF3DC",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0.343,
+                0.315,
+                0.218
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "右前爪",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "foot_R",
+              "material": {
+                "color": "#FFF7EC",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0.247,
+                -0.786,
+                0.5764
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "蓬松胸绒",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "ruff",
+              "material": {
+                "color": "#FFFBF3",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                0.37,
+                0.359
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "左侧毛领",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "bib_L",
+              "material": {
+                "color": "#FFFBF3",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                -0.4026,
+                0.2106,
+                0.352
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "左星链",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "necklace_L",
+              "material": {
+                "color": "#ECB65B",
+                "finish": "metallic"
+              }
+            },
+            "transform": {
+              "t": [
+                -0.2579,
+                0.4252,
+                0.1709
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "右侧毛领",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "bib_R",
+              "material": {
+                "color": "#FFFBF3",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0.4051,
+                0.2109,
+                0.352
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "右星链",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "necklace_R",
+              "material": {
+                "color": "#ECB65B",
+                "finish": "metallic"
+              }
+            },
+            "transform": {
+              "t": [
+                0.2578,
+                0.4257,
+                0.1709
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "肩部绒披",
+            "primitive": {
+              "type": "spirit",
+              "rig": "fox",
+              "part": "mane",
+              "material": {
+                "color": "#FFF3DC",
+                "finish": "matte"
+              }
+            },
+            "transform": {
+              "t": [
+                0,
+                0.137,
+                -0.595
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "胸饰 · 星露灵心",
+            "slot": "pendant",
+            "choice": "heart",
+            "operation": "union",
+            "transform": {
+              "t": [
+                0,
+                0.137,
+                0.755
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            },
+            "symbolism": {
+              "source": "胸饰 · 星露灵心",
+              "reason": "把最珍贵的心意，妥帖地放在胸前。"
+            },
+            "children": [
+              {
+                "name": "星露灵心",
+                "primitive": {
+                  "type": "spirit",
+                  "rig": "fox",
+                  "part": "charm_heart",
+                  "material": {
+                    "color": "#68C5F6",
+                    "finish": "glow",
+                    "emissiveIntensity": 0.32
+                  }
+                },
+                "transform": {
+                  "t": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "r": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "s": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "symbolism": {
+                  "source": "星露灵心",
+                  "reason": "把最珍贵的心意，妥帖地放在胸前。"
+                }
+              },
+              {
+                "name": "星露灵心 · 金托",
+                "primitive": {
+                  "type": "spirit",
+                  "rig": "fox",
+                  "part": "setting_heart",
+                  "material": {
+                    "color": "#DE9D42",
+                    "finish": "metallic"
+                  }
+                },
+                "transform": {
+                  "t": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "r": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "s": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "symbolism": {
+                  "source": "星露灵心 · 金托",
+                  "reason": "把最珍贵的心意，妥帖地放在胸前。"
+                }
+              }
+            ]
           }
         ]
+      },
+      {
+        "zone": "tail",
+        "name": "尾巴与流光",
+        "operation": "union",
+        "transform": {
+          "t": [
+            -0.69,
+            0.91,
+            -0.24
+          ],
+          "r": [
+            0,
+            0,
+            0
+          ],
+          "s": [
+            1,
+            1,
+            1
+          ]
+        },
+        "children": [
+          {
+            "name": "尾型 · 月弧星尾",
+            "slot": "tail",
+            "choice": "wave",
+            "operation": "union",
+            "transform": {
+              "t": [
+                -0.69423,
+                0.541,
+                0.22143
+              ],
+              "r": [
+                0,
+                0,
+                0
+              ],
+              "s": [
+                1,
+                1,
+                1
+              ]
+            },
+            "symbolism": {
+              "source": "尾型 · 月弧星尾",
+              "reason": "在身后收藏沿途的光。"
+            },
+            "children": [
+              {
+                "name": "月弧尾 · 蓬尾身",
+                "primitive": {
+                  "type": "spirit",
+                  "rig": "fox",
+                  "part": "tail_wave",
+                  "material": {
+                    "color": "#8BB8FF",
+                    "finish": "matte"
+                  }
+                },
+                "transform": {
+                  "t": [
+                    0.06523,
+                    -0.441,
+                    0.00857
+                  ],
+                  "r": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "s": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "symbolism": {
+                  "source": "月弧尾 · 蓬尾身",
+                  "reason": "在身后收藏沿途的光。"
+                }
+              },
+              {
+                "name": "尾环",
+                "primitive": {
+                  "type": "spirit",
+                  "rig": "fox",
+                  "part": "band_wave",
+                  "material": {
+                    "color": "#ECB65B",
+                    "finish": "metallic"
+                  }
+                },
+                "transform": {
+                  "t": [
+                    0.06453,
+                    0.7025,
+                    -0.23843
+                  ],
+                  "r": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "s": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "symbolism": {
+                  "source": "尾环",
+                  "reason": "在身后收藏沿途的光。"
+                }
+              },
+              {
+                "name": "流光星轨",
+                "primitive": {
+                  "type": "spirit",
+                  "rig": "fox",
+                  "part": "trail_wave",
+                  "material": {
+                    "color": "#FFF1AE",
+                    "finish": "glow",
+                    "emissiveIntensity": 0.32
+                  }
+                },
+                "transform": {
+                  "t": [
+                    -0.12977,
+                    -0.2615,
+                    0.22987
+                  ],
+                  "r": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "s": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                "symbolism": {
+                  "source": "流光星轨",
+                  "reason": "在身后收藏沿途的光。"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "zone": "back",
+        "name": "肩背与双翼",
+        "operation": "union",
+        "transform": {
+          "t": [
+            0,
+            1.49,
+            0
+          ],
+          "r": [
+            0,
+            0,
+            0
+          ],
+          "s": [
+            1,
+            1,
+            1
+          ]
+        },
+        "children": []
       }
     ]
   }

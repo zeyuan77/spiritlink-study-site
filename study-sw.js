@@ -1,5 +1,5 @@
-const version="f6ffd6018e41b507";
-const files=["assets/celestial-BtJ9oGnp.css","assets/celestial-KPEBLxGW.js","assets/index-B206gAl4.js","assets/main-SQwFS7fk.js","assets/research-0XBRsiUX.js","assets/research-DTL6xwHX.css","icons/cone.svg","icons/cube.svg","icons/cylinder.svg","icons/difference.svg","icons/intersection.svg","icons/repeat-linear.svg","icons/repeat-ring.svg","icons/sphere.svg","icons/torus.svg","icons/union.svg","index.html","licenses/AIRI.txt","materialStore/color.txt","mooncrown.html","prompts/colorRules.txt","prompts/constraints_global.txt","prompts/constraints_node.txt","prompts/jsonCase.txt","prompts/jsonFormat.txt","prompts/nodeAdjustRules.txt","prompts/parameterRules.txt","prompts/role_global.txt","prompts/role_node.txt","prompts/spiritRules.txt","prompts/task_global_create.txt","prompts/task_global_edit.txt","prompts/task_node_edit.txt","research.html","scene.json","study-release.json"];
+const version="e98d5681b617641e";
+const files=["assets/celestial-3eS3zKeD.js","assets/celestial-ILz6uyRT.css","assets/index-B206gAl4.js","assets/main-D-BdcYh5.js","assets/main-DMuCAKWm.css","assets/meshopt_decoder.module-CkuQsJa_.js","assets/research-CTz5-VTt.js","assets/research-CiqX5tXj.css","forage/forest.webp","forage/ice.webp","forage/lake.webp","forage/orchard.webp","icons/cone.svg","icons/cube.svg","icons/cylinder.svg","icons/difference.svg","icons/intersection.svg","icons/repeat-linear.svg","icons/repeat-ring.svg","icons/sphere.svg","icons/torus.svg","icons/union.svg","index.html","journal/day.webp","journal/dusk.webp","licenses/AIRI.txt","materialStore/color.txt","models/deer.glb","models/deer.webp","models/fox.glb","models/fox.webp","models/owl.glb","models/owl.webp","models/raccoon.glb","models/raccoon.webp","mooncrown.html","prompts/colorRules.txt","prompts/constraints_global.txt","prompts/jsonCase.txt","prompts/jsonFormat.txt","prompts/parameterRules.txt","prompts/role_global.txt","prompts/spiritRules.txt","prompts/task_global_create.txt","prompts/task_global_edit.txt","research.html","scene.json","study-release.json"];
 // The release builder supplies immutable file names and a hash of the public assets.
 // API responses, URL parameters, authentication and participant data are never cached.
 const scope=new URL(self.registration.scope)
@@ -7,7 +7,7 @@ const prefix='spiritlink-static:'+scope.pathname+':'
 const key=prefix+version
 const paths=new Set(files)
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(key).then(cache=>cache.addAll(files.map(name=>new URL(name,scope).href))))
+  event.waitUntil(caches.open(key).then(cache=>cache.addAll(files.filter(name=>!name.endsWith('.glb') || name==='models/fox.glb').map(name=>new URL(name,scope).href))))
 })
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
@@ -23,5 +23,17 @@ self.addEventListener('fetch',event=>{
   const cached=async()=> (await caches.open(key)).match(new URL(name,scope).href)
   if(event.request.mode==='navigate') {
     event.respondWith(fetch(event.request).catch(async()=>await cached() || Response.error()))
+  } else if(name.endsWith('.glb')) {
+    // The default fox is available after the first visit. Other packs are cached on first use.
+    event.respondWith((async()=>{
+      const hit = await cached()
+      if(hit) return hit
+      const response = await fetch(event.request)
+      if(response.status===200 && !response.redirected) {
+        const copy=response.clone()
+        try { await (await caches.open(key)).put(new URL(name,scope).href,copy) } catch {}
+      }
+      return response
+    })())
   } else event.respondWith(cached().then(hit=>hit || fetch(event.request)))
 })
